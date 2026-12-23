@@ -1,0 +1,40 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # The oldest supported GNOME (49), so the programs also run on newer systems.
+    container: fedora:43
+    steps:
+      - run: dnf -y --setopt=install_weak_deps=False install git zip gcc cargo rust clippy glib2-devel gtk4-devel librsvg2-devel
+      - uses: actions/checkout@v4
+      - run: cargo test --locked
+      - run: cargo clippy --release --locked -- -D warnings
+      - run: ./pack.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extension
+          path: target/deskicons@local.shell-extension.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: extension
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes deskicons@local.shell-extension.zip
+        env:
+          GH_TOKEN: ${{ github.token }}

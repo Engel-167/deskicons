@@ -1,0 +1,10 @@
+{
+  "uuid": "deskicons@local",
+  "name": "Desk Icons",
+  "description": "Lightweight desktop icons. The icons are drawn by a small Rust program; this extension only starts it and pins its window to the desktop.",
+  "url": "https://github.com/Engel-167/deskicons",
+  "shell-version": ["49", "50", "51"],
+  "session-modes": ["user", "unlock-dialog"],
+  "version-name": "0.3.0",
+  "settings-schema": "org.gnome.shell.extensions.deskicons"
+}

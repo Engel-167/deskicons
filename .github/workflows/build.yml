@@ -14,15 +14,15 @@ jobs:
     # The oldest supported GNOME (49), so the programs also run on newer systems.
     container: fedora:43
     steps:
-      - run: dnf -y --setopt=install_weak_deps=False install git zip gcc cargo rust clippy glib2-devel gtk4-devel librsvg2-devel
-      - uses: actions/checkout@v4
+      - run: dnf -y --setopt=install_weak_deps=False install git gcc cargo rust clippy glib2-devel gtk4-devel librsvg2-devel
+      - uses: actions/checkout@v7
       - run: cargo test --locked
       - run: cargo clippy --release --locked -- -D warnings
       - run: ./pack.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: extension
-          path: target/deskicons@local.shell-extension.zip
+          path: target/deskicons-x86_64.tar.gz
           if-no-files-found: error
 
   release:
@@ -32,9 +32,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: extension
-      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes deskicons@local.shell-extension.zip
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes deskicons-x86_64.tar.gz
         env:
           GH_TOKEN: ${{ github.token }}

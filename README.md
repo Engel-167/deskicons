@@ -39,12 +39,12 @@ curl -fsSL https://raw.githubusercontent.com/Engel-167/deskicons/main/install.sh
 
 ### Build it yourself
 
-You need Rust 1.88 or newer, `zip`, and the development files of GTK 4 and librsvg:
+You need Rust 1.88 or newer and the development files of GTK 4 and librsvg:
 
 | System | Packages |
 |---|---|
-| Arch, CachyOS | `sudo pacman -S --needed rust gtk4 librsvg zip` |
-| Fedora | `sudo dnf install cargo gcc gtk4-devel librsvg2-devel glib2-devel zip` |
+| Arch, CachyOS | `sudo pacman -S --needed rust gtk4 librsvg` |
+| Fedora | `sudo dnf install cargo gcc gtk4-devel librsvg2-devel glib2-devel` |
 
 ```bash
 git clone https://github.com/Engel-167/deskicons
@@ -96,7 +96,7 @@ so neither is used.
 ```bash
 cargo test
 cargo clippy --release
-./pack.sh        # makes target/deskicons@local.shell-extension.zip
+./pack.sh        # makes target/deskicons-x86_64.tar.gz
 ```
 
 Pushing a tag such as `v0.3.1` builds and publishes a release.
